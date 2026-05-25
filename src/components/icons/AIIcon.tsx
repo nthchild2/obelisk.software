@@ -1,87 +1,51 @@
 export default function AIIcon({ size = 48 }: { size?: number }) {
   const nodes = [
-    // Input layer
-    { id: "i1", cx: 8, cy: 16 },
-    { id: "i2", cx: 8, cy: 24 },
-    { id: "i3", cx: 8, cy: 32 },
-    // Hidden layer 1
-    { id: "h1", cx: 20, cy: 12 },
-    { id: "h2", cx: 20, cy: 20 },
-    { id: "h3", cx: 20, cy: 28 },
-    { id: "h4", cx: 20, cy: 36 },
-    // Hidden layer 2
-    { id: "h5", cx: 32, cy: 16 },
-    { id: "h6", cx: 32, cy: 24 },
-    { id: "h7", cx: 32, cy: 32 },
-    // Output layer
-    { id: "o1", cx: 43, cy: 20 },
-    { id: "o2", cx: 43, cy: 28 },
+    { cx: 8, cy: 16, color: "#FF6B35" },
+    { cx: 8, cy: 24, color: "#FF6B35" },
+    { cx: 8, cy: 32, color: "#FF6B35" },
+    { cx: 20, cy: 12, color: "#7B68EE" },
+    { cx: 20, cy: 20, color: "#7B68EE" },
+    { cx: 20, cy: 28, color: "#7B68EE" },
+    { cx: 20, cy: 36, color: "#7B68EE" },
+    { cx: 32, cy: 16, color: "#2EC4B6" },
+    { cx: 32, cy: 24, color: "#2EC4B6" },
+    { cx: 32, cy: 32, color: "#2EC4B6" },
+    { cx: 43, cy: 20, color: "#FFD166" },
+    { cx: 43, cy: 28, color: "#FFD166" },
   ];
 
-  const edges: [string, string, boolean][] = [
-    // input → hidden1
-    ["i1", "h1", false], ["i1", "h2", true], ["i1", "h3", false],
-    ["i2", "h1", false], ["i2", "h2", false], ["i2", "h3", true], ["i2", "h4", false],
-    ["i3", "h2", false], ["i3", "h3", false], ["i3", "h4", true],
-    // hidden1 → hidden2
-    ["h1", "h5", true], ["h1", "h6", false],
-    ["h2", "h5", false], ["h2", "h6", true], ["h2", "h7", false],
-    ["h3", "h5", false], ["h3", "h6", false], ["h3", "h7", true],
-    ["h4", "h6", false], ["h4", "h7", false],
-    // hidden2 → output
-    ["h5", "o1", true], ["h5", "o2", false],
-    ["h6", "o1", false], ["h6", "o2", true],
-    ["h7", "o1", false], ["h7", "o2", false],
+  const edges = [
+    [0,3],[0,4],[1,3],[1,4],[1,5],[1,6],[2,4],[2,5],[2,6],
+    [3,7],[3,8],[4,7],[4,8],[4,9],[5,8],[5,9],[6,8],[6,9],
+    [7,10],[7,11],[8,10],[8,11],[9,10],[9,11],
   ];
-
-  const nodeMap = Object.fromEntries(nodes.map((n) => [n.id, n]));
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 51 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <svg width={size} height={size} viewBox="0 0 51 48" fill="none">
+      {/* Glow backgrounds */}
+      <circle cx="20" cy="24" r="18" fill="#7B68EE" opacity="0.04" />
+      <circle cx="32" cy="24" r="14" fill="#2EC4B6" opacity="0.04" />
       {/* Connection lines */}
-      {edges.map(([from, to, accent], i) => {
-        const a = nodeMap[from];
-        const b = nodeMap[to];
+      {edges.map(([from, to], i) => {
+        const a = nodes[from];
+        const b = nodes[to];
         return (
           <line
             key={i}
-            x1={a.cx}
-            y1={a.cy}
-            x2={b.cx}
-            y2={b.cy}
-            stroke={accent ? "#4B7CF3" : "#2A2E36"}
-            strokeWidth={accent ? "1" : "0.75"}
-            opacity={accent ? 0.7 : 0.5}
+            x1={a.cx} y1={a.cy} x2={b.cx} y2={b.cy}
+            stroke={a.color}
+            strokeWidth="0.8"
+            opacity="0.35"
           />
         );
       })}
-
       {/* Nodes */}
-      {nodes.map((n) => {
-        const isAccent = ["h2", "h3", "h6", "o2"].includes(n.id);
-        const isOutput = n.id.startsWith("o");
-        return (
-          <circle
-            key={n.id}
-            cx={n.cx}
-            cy={n.cy}
-            r={isOutput ? 3.5 : 2.5}
-            fill={isAccent ? "#4B7CF3" : "#1A1E28"}
-            stroke={isAccent ? "#6B9CF7" : "#2A2E36"}
-            strokeWidth="1"
-            opacity={isAccent ? 1 : 0.8}
-          />
-        );
-      })}
-
-      {/* Accent glow on key node */}
-      <circle cx={20} cy={20} r={4} fill="#4B7CF3" opacity="0.15" />
+      {nodes.map((n, i) => (
+        <g key={i}>
+          <circle cx={n.cx} cy={n.cy} r={i >= 10 ? 4 : 3} fill={n.color} opacity="0.2" />
+          <circle cx={n.cx} cy={n.cy} r={i >= 10 ? 2.5 : 2} fill={n.color} />
+        </g>
+      ))}
     </svg>
   );
 }

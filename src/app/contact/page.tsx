@@ -20,7 +20,7 @@ function GeoAccent() {
       className="opacity-60"
     >
       {/* Outer square */}
-      <rect x="2" y="2" width="60" height="60" stroke="#2A2E36" strokeWidth="1" />
+      <rect x="2" y="2" width="60" height="60" stroke="#1E2D4A" strokeWidth="1" />
       {/* Diagonal crosshairs */}
       <line x1="2" y1="2" x2="62" y2="62" stroke="#4B7CF3" strokeWidth="0.75" opacity="0.3" />
       <line x1="62" y1="2" x2="2" y2="62" stroke="#4B7CF3" strokeWidth="0.75" opacity="0.3" />
@@ -99,7 +99,7 @@ export default function ContactPage() {
           </div>
 
           {/* Divider */}
-          <div className="h-px bg-[#2A2E36]" />
+          <div className="h-px bg-[#1E2D4A]" />
 
           {/* What to expect */}
           <div className="flex flex-col gap-5">
@@ -122,7 +122,7 @@ export default function ContactPage() {
           </div>
 
           {/* Divider */}
-          <div className="h-px bg-[#2A2E36]" />
+          <div className="h-px bg-[#1E2D4A]" />
 
           {/* Location note */}
           <div className="flex flex-col gap-3">

@@ -20,7 +20,7 @@ export default function SectionHeading({
           {eyebrow}
         </span>
       )}
-      <h2 className="text-3xl font-bold tracking-tight text-[#E0E4EA] sm:text-4xl">
+      <h2 className="text-4xl font-bold tracking-tight text-[#E0E4EA] sm:text-5xl">
         {title}
       </h2>
       {subtitle && (

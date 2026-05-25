@@ -44,7 +44,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${cinzel.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0A0A0A] text-[#E0E4EA]">
+      <body className="min-h-full flex flex-col bg-[#0C1222] text-[#E0E4EA]">
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />

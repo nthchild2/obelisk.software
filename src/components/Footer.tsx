@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#2A2E36] bg-[#0A0A0A]">
+    <footer className="border-t border-[#1E2D4A] bg-[#0C1222]">
       <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex flex-col items-center md:items-start gap-1">
           <span className="text-sm font-black tracking-[0.15em] text-[#E0E4EA]" style={{ fontFamily: "var(--font-cinzel), serif" }}>

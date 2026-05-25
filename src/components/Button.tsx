@@ -22,13 +22,13 @@ export default function Button({
   className = "",
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center px-8 py-3 text-sm font-medium tracking-widest uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B7CF3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]";
+    "inline-flex items-center justify-center px-8 py-3 text-sm font-medium tracking-widest uppercase transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4B7CF3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0C1222]";
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      "bg-[#4B7CF3] text-[#0A0A0A] hover:bg-[#6B9CF7] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
+      "bg-[#2EE0C8] text-[#0C1222] font-semibold hover:bg-[#5EEDDE] hover:shadow-[0_0_24px_rgba(46,224,200,0.3)] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
     outline:
-      "border border-[#4B7CF3] text-[#4B7CF3] hover:bg-[#4B7CF3] hover:text-[#0A0A0A] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
+      "border border-[#4B7CF3] text-[#4B7CF3] hover:bg-[#4B7CF3] hover:text-[#0C1222] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed",
   };
 
   const classes = `${base} ${variants[variant]} ${className}`;

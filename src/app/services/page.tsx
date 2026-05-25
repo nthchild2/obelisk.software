@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 import GridBackground from "@/components/GridBackground";
 import GeoDivider from "@/components/GeoDivider";
+import FloatingStars from "@/components/FloatingStars";
 import ProductDevIcon from "@/components/icons/ProductDevIcon";
 import AIIcon from "@/components/icons/AIIcon";
 import ConsultingIcon from "@/components/icons/ConsultingIcon";
@@ -14,12 +14,15 @@ export const metadata: Metadata = {
     "Product development, AI integration, and technical consulting. Full-stack engagement from idea to production.",
 };
 
+const serviceColors = ["#2EC4B6", "#7B68EE", "#FF6B6B"];
+
 interface Service {
   eyebrow: string;
   title: string;
   description: string;
   includes: string[];
   icon: React.ReactNode;
+  color: string;
 }
 
 const services: Service[] = [
@@ -27,6 +30,7 @@ const services: Service[] = [
     eyebrow: "01",
     title: "Product Development",
     icon: <ProductDevIcon size={40} />,
+    color: serviceColors[0],
     description:
       "We take products from concept to production. That means working through the full stack — product definition, architecture, design, development, and deployment. We don't hand off at arbitrary lines. We own the outcome.",
     includes: [
@@ -43,6 +47,7 @@ const services: Service[] = [
     eyebrow: "02",
     title: "AI Integration",
     icon: <AIIcon size={40} />,
+    color: serviceColors[1],
     description:
       "AI is infrastructure now. We build it into the foundation of products — not as a marketing bullet, but as a structural capability. Whether you're adding intelligence to an existing product or starting AI-native, we know how to make it work in production.",
     includes: [
@@ -59,6 +64,7 @@ const services: Service[] = [
     eyebrow: "03",
     title: "Technical Consulting",
     icon: <ConsultingIcon size={40} />,
+    color: serviceColors[2],
     description:
       "Sometimes you need a senior engineer to pressure-test your decisions before you build the wrong thing at scale. We do architecture reviews, help teams make tough tech-stack calls, and give you a clear picture of what it takes to grow without breaking.",
     includes: [
@@ -79,6 +85,7 @@ export default function ServicesPage() {
       {/* Page header */}
       <section className="relative px-6 pt-20 pb-16 overflow-hidden">
         <GridBackground />
+        <FloatingStars />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -94,32 +101,31 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Photo banner */}
-      <section className="relative w-full h-48 md:h-64 overflow-hidden">
-        <Image
-          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1400&q=80"
-          alt=""
-          fill
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-[#0A0A0A]/50 to-[#0A0A0A]" />
-      </section>
-
       {/* Services */}
       <div className="mx-auto max-w-6xl px-6 w-full pb-24 flex flex-col gap-0">
         {services.map((service, i) => (
           <div key={service.title}>
-            <div className="border border-[#2A2E36] bg-[#0F0F0F] p-10 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div className="relative border border-[#1E2D4A] bg-[#111A2E] p-10 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10 overflow-hidden">
+              {/* Subtle corner glow */}
+              <div
+                className="absolute top-0 left-0 w-40 h-40 opacity-[0.08]"
+                style={{
+                  background: `radial-gradient(circle at top left, ${service.color}, transparent 70%)`,
+                }}
+              />
+
               {/* Left */}
-              <div className="flex flex-col gap-5">
+              <div className="relative flex flex-col gap-5">
                 <div className="flex items-center gap-4">
-                  <div className="text-[#4B7CF3]">{service.icon}</div>
-                  <span className="font-mono text-xs text-[#4B7CF3] tracking-widest">
+                  <div>{service.icon}</div>
+                  <span
+                    className="font-mono text-xs tracking-widest"
+                    style={{ color: service.color }}
+                  >
                     {service.eyebrow}
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold tracking-tight text-[#E0E4EA] sm:text-3xl">
+                <h2 className="text-3xl font-bold tracking-tight text-[#E0E4EA] sm:text-4xl">
                   {service.title}
                 </h2>
                 <p className="text-sm leading-relaxed text-[#7A8494]">
@@ -128,14 +134,20 @@ export default function ServicesPage() {
               </div>
 
               {/* Right — includes list */}
-              <div className="flex flex-col gap-4">
-                <p className="text-xs tracking-[0.3em] uppercase text-[#4B7CF3] mb-1">
+              <div className="relative flex flex-col gap-4">
+                <p
+                  className="text-xs tracking-[0.3em] uppercase mb-1"
+                  style={{ color: service.color }}
+                >
                   What&apos;s included
                 </p>
                 <ul className="flex flex-col gap-3">
                   {service.includes.map((item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="mt-1.5 h-px w-4 shrink-0 bg-[#4B7CF3]" />
+                      <span
+                        className="mt-1.5 h-px w-4 shrink-0"
+                        style={{ backgroundColor: service.color }}
+                      />
                       <span className="text-sm text-[#7A8494]">{item}</span>
                     </li>
                   ))}
@@ -143,9 +155,8 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            {/* Separator between cards (not after last) */}
             {i < services.length - 1 && (
-              <div className="h-px bg-[#0A0A0A]" />
+              <div className="h-px bg-[#0C1222]" />
             )}
           </div>
         ))}
@@ -155,11 +166,12 @@ export default function ServicesPage() {
 
       {/* CTA */}
       <section className="relative mx-auto max-w-6xl w-full px-6 py-20 overflow-hidden">
+        <FloatingStars />
         <div className="relative text-center flex flex-col items-center gap-6">
           <p className="text-xs font-medium tracking-[0.4em] uppercase text-[#4B7CF3]">
             Start here
           </p>
-          <h2 className="text-3xl font-bold tracking-tight text-[#E0E4EA] sm:text-4xl max-w-lg">
+          <h2 className="text-4xl font-bold tracking-tight text-[#E0E4EA] sm:text-5xl max-w-lg">
             Not sure which fits your situation?
           </h2>
           <p className="text-base text-[#7A8494] max-w-md">

@@ -15,7 +15,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#2A2E36] bg-[#0A0A0A]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b border-[#1E2D4A] bg-[#0C1222]/95 backdrop-blur-sm">
       <div className="mx-auto max-w-6xl px-6 flex items-center justify-between h-16">
         {/* Logo */}
         <Link
@@ -70,7 +70,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="md:hidden border-t border-[#2A2E36] bg-[#0A0A0A]">
+        <nav className="md:hidden border-t border-[#1E2D4A] bg-[#0C1222]">
           <div className="mx-auto max-w-6xl px-6 py-4 flex flex-col gap-4">
             {links.map(({ href, label }) => (
               <Link

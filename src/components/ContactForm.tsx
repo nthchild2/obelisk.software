@@ -26,11 +26,11 @@ export default function ContactForm() {
   }
 
   const inputClass =
-    "w-full bg-[#0F0F0F] border border-[#2A2E36] text-[#E0E4EA] placeholder-[#7A8494] px-4 py-3 text-sm transition-colors duration-200 focus:outline-none focus:border-[#4B7CF3] focus:ring-1 focus:ring-[#4B7CF3]";
+    "w-full bg-[#111A2E] border border-[#1E2D4A] text-[#E0E4EA] placeholder-[#7A8494] px-4 py-3 text-sm transition-colors duration-200 focus:outline-none focus:border-[#4B7CF3] focus:ring-1 focus:ring-[#4B7CF3]";
 
   if (submitted) {
     return (
-      <div className="border border-[#4B7CF3]/30 bg-[#0F0F0F] p-10 text-center">
+      <div className="border border-[#4B7CF3]/30 bg-[#111A2E] p-10 text-center">
         <div className="mb-4 text-[#4B7CF3] text-2xl">—</div>
         <p className="text-lg font-semibold text-[#E0E4EA] mb-2">Message received.</p>
         <p className="text-sm text-[#7A8494]">

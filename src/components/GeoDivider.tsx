@@ -2,34 +2,29 @@ export default function GeoDivider({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`mx-auto max-w-6xl px-6 w-full flex items-center gap-0 ${className}`}
+      className={`mx-auto max-w-6xl px-6 w-full flex items-center gap-0 py-2 ${className}`}
     >
-      {/* Left line */}
-      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#2A2E36] to-[#2A2E36]" />
+      {/* Left line — gradient with color */}
+      <div className="flex-1 h-px bg-gradient-to-r from-transparent via-[#1E2D4A] to-[#4B7CF3]/30" />
 
-      {/* Center obelisk silhouette */}
-      <div className="flex items-center justify-center px-4">
-        <svg
-          width="20"
-          height="24"
-          viewBox="0 0 20 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {/* Pyramidion cap */}
-          <polygon points="7,2 13,2 17,7 3,7" fill="#4B7CF3" opacity="0.6" />
-          {/* Body */}
-          <polygon points="3,7 17,7 15,22 5,22" fill="#4B7CF3" opacity="0.18" stroke="#4B7CF3" strokeWidth="0.75" strokeOpacity="0.5" />
-          {/* Left edge highlight */}
-          <line x1="3" y1="7" x2="5" y2="22" stroke="#4B7CF3" strokeWidth="1" opacity="0.5" />
-          {/* Apex dot */}
-          <circle cx="10" cy="2" r="1.5" fill="#6B9CF7" opacity="0.8" />
+      {/* Center constellation */}
+      <div className="flex items-center justify-center px-6">
+        <svg width="40" height="16" viewBox="0 0 40 16" fill="none">
+          <circle cx="8" cy="8" r="2" fill="#FF6B35" opacity="0.7" />
+          <circle cx="20" cy="8" r="3" fill="#4B7CF3" opacity="0.8" />
+          <circle cx="32" cy="8" r="2" fill="#2EC4B6" opacity="0.7" />
+          <line x1="10" y1="8" x2="17" y2="8" stroke="#1E2D4A" strokeWidth="1" />
+          <line x1="23" y1="8" x2="30" y2="8" stroke="#1E2D4A" strokeWidth="1" />
+          {/* Tiny accent dots */}
+          <circle cx="4" cy="4" r="1" fill="#FFD166" opacity="0.4" />
+          <circle cx="36" cy="12" r="1" fill="#7B68EE" opacity="0.4" />
+          <circle cx="14" cy="12" r="0.8" fill="#FF6B6B" opacity="0.3" />
+          <circle cx="26" cy="4" r="0.8" fill="#FFD166" opacity="0.3" />
         </svg>
       </div>
 
-      {/* Right line */}
-      <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[#2A2E36] to-[#2A2E36]" />
+      {/* Right line — gradient with color */}
+      <div className="flex-1 h-px bg-gradient-to-l from-transparent via-[#1E2D4A] to-[#2EC4B6]/30" />
     </div>
   );
 }
