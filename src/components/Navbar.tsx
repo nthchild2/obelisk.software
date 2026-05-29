@@ -15,12 +15,12 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#1E2D4A] bg-[#0C1222]/95 backdrop-blur-sm">
-      <div className="mx-auto max-w-6xl px-6 flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 w-full border-b border-border glass-nav">
+      <div className="mx-auto max-w-7xl px-6 flex items-center justify-between h-16">
         {/* Logo */}
         <Link
           href="/"
-          className="text-xl font-black tracking-[0.15em] text-[#E0E4EA] hover:text-[#4B7CF3] transition-colors duration-200"
+          className="text-lg font-black tracking-[0.2em] text-fg hover:text-signal transition-colors duration-[220ms]"
           style={{ fontFamily: "var(--font-cinzel), serif" }}
           onClick={() => setOpen(false)}
         >
@@ -33,10 +33,10 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`text-sm tracking-widest uppercase transition-colors duration-200 ${
+              className={`font-mono text-xs tracking-widest uppercase transition-colors duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm ${
                 pathname === href
-                  ? "text-[#4B7CF3]"
-                  : "text-[#7A8494] hover:text-[#E0E4EA]"
+                  ? "text-signal"
+                  : "text-fg-muted hover:text-fg"
               }`}
             >
               {label}
@@ -46,23 +46,23 @@ export default function Navbar() {
 
         {/* Mobile hamburger */}
         <button
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5"
+          className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
         >
           <span
-            className={`block h-px w-6 bg-[#E0E4EA] transition-all duration-300 ${
-              open ? "rotate-45 translate-y-2" : ""
+            className={`block h-[2px] w-5 bg-fg transition-all duration-[220ms] ${
+              open ? "rotate-45 translate-y-[5px]" : ""
             }`}
           />
           <span
-            className={`block h-px w-6 bg-[#E0E4EA] transition-all duration-300 ${
+            className={`block h-[2px] w-5 bg-fg transition-all duration-[220ms] ${
               open ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block h-px w-6 bg-[#E0E4EA] transition-all duration-300 ${
-              open ? "-rotate-45 -translate-y-2" : ""
+            className={`block h-[2px] w-5 bg-fg transition-all duration-[220ms] ${
+              open ? "-rotate-45 -translate-y-[5px]" : ""
             }`}
           />
         </button>
@@ -70,17 +70,17 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="md:hidden border-t border-[#1E2D4A] bg-[#0C1222]">
-          <div className="mx-auto max-w-6xl px-6 py-4 flex flex-col gap-4">
+        <nav className="md:hidden border-t border-border bg-surface">
+          <div className="mx-auto max-w-7xl px-6 py-6 flex flex-col gap-5">
             {links.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                className={`text-sm tracking-widest uppercase transition-colors duration-200 ${
+                className={`font-mono text-sm tracking-widest uppercase transition-colors duration-[220ms] ${
                   pathname === href
-                    ? "text-[#4B7CF3]"
-                    : "text-[#7A8494] hover:text-[#E0E4EA]"
+                    ? "text-signal"
+                    : "text-fg-muted hover:text-fg"
                 }`}
               >
                 {label}

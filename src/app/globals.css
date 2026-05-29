@@ -1,22 +1,43 @@
 @import "tailwindcss";
 
-@theme inline {
-  --color-background: #0C1222;
-  --color-foreground: #E0E4EA;
-  --color-accent: #4B7CF3;
-  --color-accent-light: #6B9CF7;
-  --color-orange: #FF6B35;
-  --color-teal: #2EC4B6;
-  --color-amber: #FFD166;
-  --color-coral: #FF6B6B;
-  --color-purple: #7B68EE;
-  --color-stone: #1E2D4A;
-  --color-stone-light: #3A3E46;
-  --color-muted: #7A8494;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  /* ── Backgrounds ── */
+  --color-bg: #08080C;
+  --color-surface: #0F0F15;
+  --color-surface-raised: #16161F;
+  --color-surface-sunken: #050508;
+  /* ── Foreground / text ── */
+  --color-fg: #F6F2EA;
+  --color-fg-muted: #8A8A9A;
+  --color-fg-subtle: #4A4A5A;
+
+  /* ── Signal (primary — lime) ── */
+  --color-signal: #C6FF2E;
+  --color-signal-hover: #D4FF5E;
+  --color-signal-muted: #8BA800;
+
+  /* ── Rosa (accent — hot pink) ── */
+  --color-rosa: #FF2E88;
+  --color-rosa-hover: #FF5CA3;
+
+  /* ── Borders ── */
+  --color-border: #1A1A26;
+  --color-border-strong: #2A2A3A;
+
+  /* ── Brick shadows ── */
+  --shadow-brick-sm: 3px 3px 0 #000000;
+  --shadow-brick-md: 6px 6px 0 #000000;
+  --shadow-brick-lg: 10px 10px 0 #000000;
+  --shadow-glow-signal: 0 0 24px rgba(198, 255, 46, 0.3);
+  --shadow-glow-rosa: 0 0 24px rgba(255, 46, 136, 0.3);
+
+  /* ── Fonts ── */
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
+/* ── Base ── */
 *,
 *::before,
 *::after {
@@ -24,20 +45,59 @@
 }
 
 html {
-  background-color: #0C1222;
-  color: #E0E4EA;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0C1222;
-  color: #E0E4EA;
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-  background-color: #4B7CF3;
-  color: #0C1222;
+  background-color: var(--color-signal);
+  color: var(--color-bg);
+}
+
+/* ── Mesh gradients ── */
+.mesh-hero {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(198, 255, 46, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(255, 46, 136, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(198, 255, 46, 0.03) 0%, transparent 40%);
+}
+
+.mesh-ambient {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 70% 20%, rgba(198, 255, 46, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(255, 46, 136, 0.02) 0%, transparent 40%);
+}
+
+/* ── Glass surface ── */
+.glass {
+  background: rgba(15, 15, 21, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-nav {
+  background: rgba(8, 8, 12, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

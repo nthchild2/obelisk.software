@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "./Button";
+import { submitContactForm } from "@/app/contact/actions";
 
 interface FormState {
   name: string;
@@ -10,8 +11,15 @@ interface FormState {
 }
 
 export default function ContactForm() {
-  const [form, setForm] = useState<FormState>({ name: "", email: "", message: "" });
-  const [submitted, setSubmitted] = useState(false);
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    email: "",
+    message: "",
+  });
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
+    "idle"
+  );
+  const [errorMsg, setErrorMsg] = useState("");
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -19,21 +27,34 @@ export default function ContactForm() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // No backend wiring — just show confirmation state
-    setSubmitted(true);
+    setStatus("sending");
+    setErrorMsg("");
+
+    const result = await submitContactForm(form);
+
+    if (result.success) {
+      setStatus("sent");
+    } else {
+      setStatus("error");
+      setErrorMsg(result.error || "Something went wrong.");
+    }
   }
 
   const inputClass =
-    "w-full bg-[#111A2E] border border-[#1E2D4A] text-[#E0E4EA] placeholder-[#7A8494] px-4 py-3 text-sm transition-colors duration-200 focus:outline-none focus:border-[#4B7CF3] focus:ring-1 focus:ring-[#4B7CF3]";
+    "w-full bg-surface border border-border text-fg placeholder-fg-subtle px-4 py-3 text-sm font-sans transition-colors duration-[220ms] focus:outline-none focus:border-signal focus:ring-1 focus:ring-signal";
 
-  if (submitted) {
+  if (status === "sent") {
     return (
-      <div className="border border-[#4B7CF3]/30 bg-[#111A2E] p-10 text-center">
-        <div className="mb-4 text-[#4B7CF3] text-2xl">—</div>
-        <p className="text-lg font-semibold text-[#E0E4EA] mb-2">Message received.</p>
-        <p className="text-sm text-[#7A8494]">
+      <div className="border border-signal/30 bg-surface p-10 text-center shadow-brick-md">
+        <div className="mb-4 text-signal text-3xl font-display font-bold">
+          &#10003;
+        </div>
+        <p className="text-lg font-display font-bold text-fg mb-2">
+          Message sent.
+        </p>
+        <p className="text-sm text-fg-muted">
           We&apos;ll be in touch at {form.email}.
         </p>
       </div>
@@ -44,7 +65,10 @@ export default function ContactForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-2">
-          <label htmlFor="name" className="text-xs tracking-widest uppercase text-[#7A8494]">
+          <label
+            htmlFor="name"
+            className="font-mono text-xs tracking-widest uppercase text-fg-muted"
+          >
             Name
           </label>
           <input
@@ -60,7 +84,10 @@ export default function ContactForm() {
           />
         </div>
         <div className="flex flex-col gap-2">
-          <label htmlFor="email" className="text-xs tracking-widest uppercase text-[#7A8494]">
+          <label
+            htmlFor="email"
+            className="font-mono text-xs tracking-widest uppercase text-fg-muted"
+          >
             Email
           </label>
           <input
@@ -78,7 +105,10 @@ export default function ContactForm() {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="message" className="text-xs tracking-widest uppercase text-[#7A8494]">
+        <label
+          htmlFor="message"
+          className="font-mono text-xs tracking-widest uppercase text-fg-muted"
+        >
           Message
         </label>
         <textarea
@@ -93,9 +123,11 @@ export default function ContactForm() {
         />
       </div>
 
+      {status === "error" && <p className="text-sm text-rosa">{errorMsg}</p>}
+
       <div>
-        <Button type="submit" variant="primary">
-          Send Message
+        <Button type="submit" variant="primary" disabled={status === "sending"}>
+          {status === "sending" ? "Sending..." : "Send message"}
         </Button>
       </div>
     </form>

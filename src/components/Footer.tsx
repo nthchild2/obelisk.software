@@ -2,41 +2,39 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#1E2D4A] bg-[#0C1222]">
-      <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex flex-col items-center md:items-start gap-1">
-          <span className="text-sm font-black tracking-[0.15em] text-[#E0E4EA]" style={{ fontFamily: "var(--font-cinzel), serif" }}>
+    <footer className="border-t border-border bg-surface-sunken">
+      <div className="mx-auto max-w-7xl px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="flex flex-col items-center md:items-start gap-2">
+          <span
+            className="text-sm font-black tracking-[0.2em] text-fg"
+            style={{ fontFamily: "var(--font-cinzel), serif" }}
+          >
             OBELISK
           </span>
-          <span className="text-xs text-[#7A8494]">
-            &copy; {new Date().getFullYear()} Obelisk Software. All rights reserved.
+          <span className="font-mono text-xs text-fg-subtle">
+            &copy; {new Date().getFullYear()} Obelisk Software
           </span>
         </div>
 
-        <nav className="flex items-center gap-6">
-          <Link
-            href="/services"
-            className="text-xs tracking-widest uppercase text-[#7A8494] hover:text-[#4B7CF3] transition-colors duration-200"
-          >
-            Services
-          </Link>
-          <Link
-            href="/about"
-            className="text-xs tracking-widest uppercase text-[#7A8494] hover:text-[#4B7CF3] transition-colors duration-200"
-          >
-            About
-          </Link>
-          <Link
-            href="/contact"
-            className="text-xs tracking-widest uppercase text-[#7A8494] hover:text-[#4B7CF3] transition-colors duration-200"
-          >
-            Contact
-          </Link>
+        <nav className="flex items-center gap-8">
+          {[
+            { href: "/services", label: "Services" },
+            { href: "/about", label: "About" },
+            { href: "/contact", label: "Contact" },
+          ].map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              className="font-mono text-xs tracking-widest uppercase text-fg-muted hover:text-signal transition-colors duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
         <a
           href="mailto:hello@obelisk.software"
-          className="text-xs text-[#7A8494] hover:text-[#4B7CF3] transition-colors duration-200"
+          className="font-mono text-xs text-fg-muted hover:text-signal transition-colors duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
         >
           hello@obelisk.software
         </a>
