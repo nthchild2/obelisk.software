@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Button from "./Button";
+import { Input, Textarea } from "./Input";
 import { submitContactForm } from "@/app/contact/actions";
 
 interface FormState {
@@ -42,9 +43,6 @@ export default function ContactForm() {
     }
   }
 
-  const inputClass =
-    "w-full bg-surface border border-border text-fg placeholder-fg-subtle px-4 py-3 text-sm font-sans transition-colors duration-[220ms] focus:outline-none focus:border-signal focus:ring-1 focus:ring-signal";
-
   if (status === "sent") {
     return (
       <div className="border border-signal/30 bg-surface p-10 text-center shadow-brick-md">
@@ -64,64 +62,39 @@ export default function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="name"
-            className="font-mono text-xs tracking-widest uppercase text-fg-muted"
-          >
-            Name
-          </label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            required
-            autoComplete="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Your name"
-            className={inputClass}
-          />
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            htmlFor="email"
-            className="font-mono text-xs tracking-widest uppercase text-fg-muted"
-          >
-            Email
-          </label>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="you@company.com"
-            className={inputClass}
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <label
-          htmlFor="message"
-          className="font-mono text-xs tracking-widest uppercase text-fg-muted"
-        >
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
+        <Input
+          id="name"
+          name="name"
+          label="Name"
           required
-          rows={6}
-          value={form.message}
+          autoComplete="name"
+          value={form.name}
           onChange={handleChange}
-          placeholder="Tell us about your project..."
-          className={`${inputClass} resize-none`}
+          placeholder="Your name"
+        />
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          label="Email"
+          required
+          autoComplete="email"
+          value={form.email}
+          onChange={handleChange}
+          placeholder="you@company.com"
         />
       </div>
+
+      <Textarea
+        id="message"
+        name="message"
+        label="Message"
+        required
+        rows={6}
+        value={form.message}
+        onChange={handleChange}
+        placeholder="Tell us about your project..."
+      />
 
       {status === "error" && <p className="text-sm text-rosa">{errorMsg}</p>}
 

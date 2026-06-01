@@ -6,15 +6,16 @@
   --color-surface: #0F0F15;
   --color-surface-raised: #16161F;
   --color-surface-sunken: #050508;
+
   /* ── Foreground / text ── */
   --color-fg: #F6F2EA;
   --color-fg-muted: #8A8A9A;
   --color-fg-subtle: #4A4A5A;
 
-  /* ── Signal (primary — lime) ── */
-  --color-signal: #C6FF2E;
-  --color-signal-hover: #D4FF5E;
-  --color-signal-muted: #8BA800;
+  /* ── Signal (primary — obelisk blue) ── */
+  --color-signal: #2979FF;
+  --color-signal-hover: #4D91FF;
+  --color-signal-muted: #1A5ACC;
 
   /* ── Rosa (accent — hot pink) ── */
   --color-rosa: #FF2E88;
@@ -28,13 +29,25 @@
   --shadow-brick-sm: 3px 3px 0 #000000;
   --shadow-brick-md: 6px 6px 0 #000000;
   --shadow-brick-lg: 10px 10px 0 #000000;
-  --shadow-glow-signal: 0 0 24px rgba(198, 255, 46, 0.3);
+  --shadow-glow-signal: 0 0 24px rgba(41, 121, 255, 0.3);
   --shadow-glow-rosa: 0 0 24px rgba(255, 46, 136, 0.3);
 
   /* ── Fonts ── */
   --font-display: var(--font-bricolage), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* ── Animation ── */
+  --animate-marquee: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 /* ── Base ── */
@@ -60,20 +73,20 @@ body {
 
 ::selection {
   background-color: var(--color-signal);
-  color: var(--color-bg);
+  color: var(--color-fg);
 }
 
 /* ── Mesh gradients ── */
 .mesh-hero {
   background-image:
-    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(198, 255, 46, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(41, 121, 255, 0.08) 0%, transparent 60%),
     radial-gradient(ellipse 60% 50% at 80% 30%, rgba(255, 46, 136, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(198, 255, 46, 0.03) 0%, transparent 40%);
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(41, 121, 255, 0.04) 0%, transparent 40%);
 }
 
 .mesh-ambient {
   background-image:
-    radial-gradient(ellipse 60% 50% at 70% 20%, rgba(198, 255, 46, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 50% at 70% 20%, rgba(41, 121, 255, 0.05) 0%, transparent 50%),
     radial-gradient(ellipse 40% 30% at 20% 80%, rgba(255, 46, 136, 0.02) 0%, transparent 40%);
 }
 

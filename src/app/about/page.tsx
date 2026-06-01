@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
+import GlassCard from "@/components/GlassCard";
 
 export const metadata: Metadata = {
   title: "About — Obelisk Software",
@@ -61,9 +62,9 @@ export default function AboutPage() {
 
       {/* Story */}
       <section className="mx-auto max-w-7xl w-full px-6 pb-24">
-        <div className="border border-border bg-surface grid grid-cols-1 lg:grid-cols-2 gap-0 shadow-brick-lg overflow-hidden">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left column */}
-          <div className="p-10 md:p-14 flex flex-col gap-5 border-b lg:border-b-0 lg:border-r border-border">
+          <GlassCard intensity="md" className="p-10 md:p-14 flex flex-col gap-5">
             <span className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
               The story
             </span>
@@ -85,10 +86,10 @@ export default function AboutPage() {
                 we hold our software to.
               </p>
             </div>
-          </div>
+          </GlassCard>
 
           {/* Right column */}
-          <div className="p-10 md:p-14 flex flex-col gap-5">
+          <GlassCard intensity="md" className="p-10 md:p-14 flex flex-col gap-5">
             <span className="font-mono text-xs tracking-[0.25em] uppercase text-rosa">
               How we work
             </span>
@@ -109,7 +110,7 @@ export default function AboutPage() {
                 communicate clearly, in writing, and flag problems early.
               </p>
             </div>
-          </div>
+          </GlassCard>
         </div>
       </section>
 

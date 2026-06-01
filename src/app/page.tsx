@@ -1,5 +1,8 @@
 import Button from "@/components/Button";
 import SectionHeading from "@/components/SectionHeading";
+import MarqueeBand from "@/components/MarqueeBand";
+import Badge from "@/components/Badge";
+import Card from "@/components/Card";
 import ProductDevIcon from "@/components/icons/ProductDevIcon";
 import AIIcon from "@/components/icons/AIIcon";
 import ConsultingIcon from "@/components/icons/ConsultingIcon";
@@ -8,18 +11,21 @@ const services = [
   {
     icon: <ProductDevIcon size={32} />,
     title: "Product Development",
+    badge: "Full-stack",
     description:
       "End-to-end product building. From idea to deployed software. Web apps, mobile, APIs — built to last and scale.",
   },
   {
     icon: <AIIcon size={32} />,
     title: "AI Integration",
+    badge: "AI-native",
     description:
       "Adding AI capabilities to existing products or building AI-native applications from the ground up. Practical, not gimmicky.",
   },
   {
     icon: <ConsultingIcon size={32} />,
     title: "Technical Consulting",
+    badge: "Advisory",
     description:
       "Architecture reviews, tech stack decisions, scaling strategies. Senior-level thinking applied to your hardest problems.",
   },
@@ -104,6 +110,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── Marquee ── */}
+      <MarqueeBand
+        items={["Product", "AI", "Scale", "Ship", "Build", "Iterate", "Deploy"]}
+      />
+
       {/* ── Services preview ── */}
       <section className="mesh-ambient">
         <div className="mx-auto max-w-7xl px-6 py-24">
@@ -117,12 +128,18 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {services.map((s) => (
-              <div
+              <Card
                 key={s.title}
-                className="group border border-border bg-surface p-8 shadow-brick-sm transition-all duration-[220ms] hover:shadow-brick-md hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-border-strong"
+                shadow="brick-sm"
+                interactive
+                padding="lg"
+                className="group"
               >
-                <div className="mb-5 text-fg-muted group-hover:text-signal transition-colors duration-[220ms]">
-                  {s.icon}
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-fg-muted group-hover:text-signal transition-colors duration-[220ms]">
+                    {s.icon}
+                  </span>
+                  <Badge variant="signal">{s.badge}</Badge>
                 </div>
                 <h3 className="mb-3 font-display text-lg font-bold text-fg">
                   {s.title}
@@ -130,7 +147,7 @@ export default function Home() {
                 <p className="text-sm leading-relaxed text-fg-muted">
                   {s.description}
                 </p>
-              </div>
+              </Card>
             ))}
           </div>
 

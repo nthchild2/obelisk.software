@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
+import Card from "@/components/Card";
 import ProductDevIcon from "@/components/icons/ProductDevIcon";
 import AIIcon from "@/components/icons/AIIcon";
 import ConsultingIcon from "@/components/icons/ConsultingIcon";
@@ -87,9 +88,11 @@ export default function ServicesPage() {
       {/* Services */}
       <div className="mx-auto max-w-7xl px-6 pb-24 flex flex-col gap-6">
         {services.map((service) => (
-          <div
+          <Card
             key={service.title}
-            className="border border-border bg-surface p-10 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10 shadow-brick-md"
+            shadow="brick-md"
+            padding="none"
+            className="p-10 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10"
           >
             {/* Left */}
             <div className="flex flex-col gap-5">
@@ -121,7 +124,7 @@ export default function ServicesPage() {
                 ))}
               </ul>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
