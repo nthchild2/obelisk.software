@@ -2,71 +2,77 @@ import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
-import ProductDevIcon from "@/components/icons/ProductDevIcon";
+import ServiceVisual from "@/components/ServiceVisual";
 import AIIcon from "@/components/icons/AIIcon";
+import ProductDevIcon from "@/components/icons/ProductDevIcon";
 import ConsultingIcon from "@/components/icons/ConsultingIcon";
 
 export const metadata: Metadata = {
   title: "Services — Obelisk Software",
   description:
-    "Product development, AI integration, and technical consulting. Full-stack engagement from idea to production.",
+    "AI integration, product sprints, and technical advisory. Senior-level consulting for startups and growing companies.",
 };
 
 interface Service {
   number: string;
   title: string;
+  tagline: string;
   description: string;
   includes: string[];
   icon: React.ReactNode;
+  theme: "ai" | "product" | "advisory";
 }
 
 const services: Service[] = [
   {
     number: "01",
-    title: "Product Development",
-    icon: <ProductDevIcon size={36} />,
+    title: "AI Integration",
+    tagline: "Make AI actually work in your product.",
+    icon: <AIIcon size={36} />,
+    theme: "ai",
     description:
-      "We take products from concept to production. That means working through the full stack — product definition, architecture, design, development, and deployment. We don't hand off at arbitrary lines. We own the outcome.",
+      "90% of companies have adopted AI. Only 10% get real value from it. We close that gap. We audit your product, design the AI architecture, build the integration, and make sure it works in production — not just in a demo. LLM pipelines, AI agents, document intelligence, workflow automation. The stuff that moves metrics, not slides.",
     includes: [
-      "Product scoping and roadmap definition",
-      "Web application development (React, Next.js, Node)",
-      "Mobile applications (React Native)",
-      "API design and backend architecture",
-      "Database design and optimization",
-      "Cloud infrastructure and deployment",
-      "Ongoing maintenance and iteration",
+      "AI architecture audit and strategy",
+      "LLM integration and prompt engineering",
+      "RAG pipelines and document intelligence",
+      "AI agent and workflow automation",
+      "Cost and performance optimization",
+      "Production deployment and monitoring",
     ],
   },
   {
     number: "02",
-    title: "AI Integration",
-    icon: <AIIcon size={36} />,
+    title: "Product Sprints",
+    tagline: "From idea to working product in weeks.",
+    icon: <ProductDevIcon size={36} />,
+    theme: "product",
     description:
-      "AI is infrastructure now. We build it into the foundation of products — not as a marketing bullet, but as a structural capability. Whether you're adding intelligence to an existing product or starting AI-native, we know how to make it work in production.",
+      "You have an idea, a feature, or a module that needs to exist. We scope it, build it, and ship it — in weeks, not months. Every sprint has a clear deliverable and a fixed timeline. We build with Next.js, React Native, Node, and whatever else the problem demands. AI-native by default when it makes sense.",
     includes: [
-      "LLM integration and prompt engineering",
-      "RAG pipelines and document intelligence",
-      "AI-powered feature development",
-      "Workflow automation with AI agents",
-      "Fine-tuning and model evaluation",
-      "AI cost and performance optimization",
-      "AI-native product architecture",
+      "Product scoping and technical definition",
+      "Web apps (React, Next.js, Node)",
+      "Mobile apps (React Native)",
+      "API design and backend architecture",
+      "MVP prototyping and validation",
+      "Handoff documentation and deployment",
     ],
   },
   {
     number: "03",
-    title: "Technical Consulting",
+    title: "Technical Advisory",
+    tagline: "Senior engineering thinking, on demand.",
     icon: <ConsultingIcon size={36} />,
+    theme: "advisory",
     description:
-      "Sometimes you need a senior engineer to pressure-test your decisions before you build the wrong thing at scale. We do architecture reviews, help teams make tough tech-stack calls, and give you a clear picture of what it takes to grow without breaking.",
+      "Sometimes you don't need someone to build — you need someone to think. Architecture reviews before you commit to a path. Tech stack decisions that won't haunt you in two years. A second opinion on whether your AI strategy is real or theater. We work on retainer or per-engagement, depending on what you need.",
     includes: [
       "Architecture and system design review",
-      "Tech stack selection and evaluation",
-      "Scaling and performance strategy",
-      "Engineering team structure advice",
-      "Security and compliance assessment",
+      "Tech stack evaluation and selection",
+      "AI strategy and feasibility assessment",
+      "Scaling and performance planning",
       "Technical due diligence for investors",
-      "Code and process audits",
+      "Fractional CTO engagements",
     ],
   },
 ];
@@ -79,8 +85,8 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             kicker="Services"
-            title="What we build with you"
-            subtitle="Three focused capabilities. Each one the full depth of what senior engineers and product thinkers can do."
+            title="How we can help"
+            subtitle="Three ways to work together. Each one scoped, time-boxed, and built around what you actually need."
           />
         </div>
       </section>
@@ -92,8 +98,13 @@ export default function ServicesPage() {
             key={service.title}
             shadow="brick-md"
             padding="none"
-            className="p-10 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10"
+            className="overflow-hidden"
           >
+            {/* Visual banner */}
+            <ServiceVisual theme={service.theme} className="h-48 lg:h-56" />
+
+            {/* Content */}
+            <div className="p-10 md:p-14 grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Left */}
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-4">
@@ -105,6 +116,9 @@ export default function ServicesPage() {
               <h2 className="font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">
                 {service.title}
               </h2>
+              <p className="font-display text-lg text-fg-muted italic">
+                {service.tagline}
+              </p>
               <p className="text-sm leading-relaxed text-fg-muted">
                 {service.description}
               </p>
@@ -123,6 +137,7 @@ export default function ServicesPage() {
                   </li>
                 ))}
               </ul>
+            </div>
             </div>
           </Card>
         ))}

@@ -6,44 +6,33 @@ import GlassCard from "@/components/GlassCard";
 export const metadata: Metadata = {
   title: "About — Obelisk Software",
   description:
-    "Obelisk Software builds products that stand. We're a development agency built around product thinking, AI capabilities, and direct execution.",
+    "A lean software consultancy that helps companies integrate AI, ship products fast, and make better technical decisions.",
 };
 
 const values = [
   {
-    title: "Ship fast",
-    body: "Speed is a feature. We bias toward working software over perfect plans. Ship, learn, improve — in that order.",
+    title: "Ship, then polish",
+    body: "Working software beats perfect plans. We bias toward getting something real in front of users, then iterating based on what actually happens.",
   },
   {
-    title: "Build to last",
-    body: "Fast doesn't mean sloppy. We make architectural decisions with the next three years in mind, not just the next sprint.",
+    title: "Honest about scope",
+    body: "We'll tell you what we can do, what we can't, and what you probably don't need. No inflated proposals, no scope creep as a business model.",
   },
   {
-    title: "AI as a tool, not a gimmick",
-    body: "We've integrated AI into products long enough to know where it creates real value and where it's theater. We do the former.",
+    title: "AI where it matters",
+    body: "We've integrated AI into enough products to know where it creates real value and where it's expensive theater. We only recommend the former.",
   },
   {
-    title: "Product thinking over feature factories",
-    body: "We're not here to close tickets. We're here to help you build something people want and a business that works.",
+    title: "Direct communication",
+    body: "No status meetings that should've been an email. We communicate in writing, flag problems early, and don't disappear when things get hard.",
   },
 ];
 
-const team = [
-  {
-    role: "Founder & Lead Engineer",
-    focus: "Full-stack architecture, system design, and technical leadership.",
-    symbol: "⬡",
-  },
-  {
-    role: "Product & Design",
-    focus: "User research, product strategy, and interface design.",
-    symbol: "◆",
-  },
-  {
-    role: "AI Engineering",
-    focus: "LLM integration, data pipelines, and ML infrastructure.",
-    symbol: "✦",
-  },
+const experience = [
+  { label: "AI & LLMs", items: "Claude API, RAG pipelines, AI agents, prompt engineering" },
+  { label: "Frontend", items: "React, Next.js, React Native, TypeScript" },
+  { label: "Backend", items: "Node.js, PostgreSQL, REST & GraphQL APIs" },
+  { label: "Infrastructure", items: "Vercel, AWS, Docker, CI/CD" },
 ];
 
 export default function AboutPage() {
@@ -54,8 +43,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             kicker="About"
-            title="We build products."
-            subtitle="That's it. No buzzwords, no fluff. Software that does what it needs to do and grows when you need it to."
+            title="Small team. Full stack."
+            subtitle="We're a lean software consultancy that helps companies build the right thing, the right way."
           />
         </div>
       </section>
@@ -70,20 +59,21 @@ export default function AboutPage() {
             </span>
             <div className="flex flex-col gap-4 text-sm leading-relaxed text-fg-muted">
               <p>
-                Obelisk was built to be the agency we always wanted to hire.
-                Senior engineers, real product experience, direct communication,
-                and the technical depth to make hard calls without flinching.
+                Obelisk was built to be the consultancy we always wished
+                existed — senior engineers, real product experience, direct
+                communication, and the technical depth to make hard calls
+                without flinching.
               </p>
               <p>
-                We work with LatAm SMBs that need a real technical partner, and
-                US startups that need to move faster than their in-house team
-                alone can manage. In both cases, we show up as builders — not
-                vendors.
+                We work with startups and growing companies across LatAm and
+                the US. Whether you need AI integrated into your product, an
+                MVP shipped fast, or a senior technical perspective before
+                making a big bet — we bring the right people to the problem.
               </p>
               <p>
-                The name is deliberate. An obelisk is monumental, precise, and
+                The name is deliberate. An obelisk is precise, enduring, and
                 built to outlast everything around it. That&apos;s the standard
-                we hold our software to.
+                we hold our work to.
               </p>
             </div>
           </GlassCard>
@@ -95,27 +85,51 @@ export default function AboutPage() {
             </span>
             <div className="flex flex-col gap-4 text-sm leading-relaxed text-fg-muted">
               <p>
-                Every engagement is different, but the shape is always the same:
-                understand the problem deeply, propose a path, build it well,
-                ship it on time. We don&apos;t believe in scope creep as a
-                business model.
+                Every engagement starts the same way: understand the problem
+                deeply, agree on the scope, build it well, deliver on time. No
+                surprises.
               </p>
               <p>
-                We&apos;re a small team by design. You work directly with the
-                people doing the work. No account managers in the middle, no
-                surprise handoffs to junior contractors.
+                We&apos;re a small team by design. That means you talk directly
+                to the people doing the work — no account managers in the
+                middle, no handoffs to junior contractors you&apos;ve never met.
               </p>
               <p>
-                We&apos;re based across LatAm and overlap with US time zones. We
-                communicate clearly, in writing, and flag problems early.
+                We&apos;re based in LatAm with full overlap on US Eastern and
+                Central time zones. We communicate clearly, in writing, and
+                prefer showing working software over scheduling another call.
               </p>
             </div>
           </GlassCard>
         </div>
       </section>
 
-      {/* Values */}
+      {/* Tech stack */}
       <section className="border-y border-border">
+        <div className="mx-auto max-w-7xl px-6 py-24">
+          <div className="mb-14">
+            <SectionHeading kicker="Stack" title="What we work with" />
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {experience.map((exp) => (
+              <div
+                key={exp.label}
+                className="flex flex-col gap-3 border-l-2 border-signal/30 pl-6"
+              >
+                <span className="font-mono text-xs font-bold tracking-widest uppercase text-signal">
+                  {exp.label}
+                </span>
+                <p className="text-sm leading-relaxed text-fg-muted">
+                  {exp.items}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section className="mesh-ambient">
         <div className="mx-auto max-w-7xl px-6 py-24">
           <div className="mb-14">
             <SectionHeading kicker="Principles" title="How we think" />
@@ -141,38 +155,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="mesh-ambient">
-        <div className="mx-auto max-w-7xl px-6 py-24">
-          <div className="mb-14">
-            <SectionHeading kicker="Team" title="The people building it" />
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {team.map(({ role, focus, symbol }) => (
-              <div
-                key={role}
-                className="group border border-border bg-surface shadow-brick-sm transition-all duration-[220ms] hover:shadow-brick-md hover:-translate-x-[1px] hover:-translate-y-[1px]"
-              >
-                {/* Abstract avatar area */}
-                <div className="relative h-44 bg-surface-raised flex items-center justify-center border-b border-border overflow-hidden">
-                  <span className="text-4xl text-fg-subtle group-hover:text-signal transition-colors duration-[420ms]">
-                    {symbol}
-                  </span>
-                </div>
-                <div className="p-8 flex flex-col gap-2">
-                  <p className="font-mono text-xs font-semibold tracking-widest uppercase text-signal">
-                    {role}
-                  </p>
-                  <p className="text-sm leading-relaxed text-fg-muted">
-                    {focus}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="border-t border-border">
         <div className="mx-auto max-w-7xl px-6 py-24 flex flex-col items-start gap-6">
@@ -182,8 +164,12 @@ export default function AboutPage() {
           <h2 className="font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl max-w-lg">
             Think we&apos;re the right fit?
           </h2>
+          <p className="text-lg text-fg-muted max-w-md">
+            Tell us what you&apos;re building. We&apos;ll be straight with
+            you about whether we can help.
+          </p>
           <Button href="/contact" variant="primary" size="lg">
-            Let&apos;s talk
+            Get in touch
           </Button>
         </div>
       </section>

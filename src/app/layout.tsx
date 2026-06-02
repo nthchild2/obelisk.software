@@ -29,11 +29,11 @@ const cinzel = Cinzel({
 export const metadata: Metadata = {
   title: "Obelisk Software",
   description:
-    "Full product development and AI-native capabilities for LatAm SMBs and US startups. We build software that stands.",
+    "AI integration, product sprints, and technical advisory for startups and growing companies. Senior engineers, direct communication, real results.",
   openGraph: {
     title: "Obelisk Software",
     description:
-      "Full product development and AI-native capabilities for LatAm SMBs and US startups.",
+      "AI integration, product sprints, and technical advisory. Senior engineers, no layers.",
     url: "https://obelisk.software",
     siteName: "Obelisk Software",
     type: "website",

@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact — Obelisk Software",
   description:
-    "Tell us what you're building. We'll respond quickly and honestly about whether we're a good fit.",
+    "Tell us what you're building. We'll respond within one business day with an honest take on whether we can help.",
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl">
           <SectionHeading
             kicker="Contact"
-            title="Let's build something."
+            title="Let's talk."
             subtitle="Tell us what you're working on. We'll get back to you within one business day."
           />
         </div>
@@ -55,8 +55,8 @@ export default function ContactPage() {
               {[
                 "We respond within one business day.",
                 "We'll ask a few focused questions about your project.",
-                "If we're a good fit, we'll propose a short scoping engagement.",
-                "No unsolicited proposals or pushy follow-ups.",
+                "If we can help, we'll propose a scoped engagement with clear deliverables.",
+                "If we can't, we'll tell you — and point you somewhere better.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <span className="mt-2 h-[2px] w-4 shrink-0 bg-signal/40" />
@@ -74,8 +74,8 @@ export default function ContactPage() {
               Where we are
             </p>
             <p className="text-sm text-fg-muted leading-relaxed">
-              Distributed across LatAm. We overlap with US Eastern and Central
-              time zones and are available for calls during business hours.
+              Based in LatAm with full overlap on US Eastern and Central
+              time zones. Available for calls during business hours.
             </p>
           </div>
         </aside>
