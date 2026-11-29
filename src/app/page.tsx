@@ -7,6 +7,8 @@ import ServiceVisual from "@/components/ServiceVisual";
 import AIIcon from "@/components/icons/AIIcon";
 import ProductDevIcon from "@/components/icons/ProductDevIcon";
 import ConsultingIcon from "@/components/icons/ConsultingIcon";
+import { ProjectTile } from "@/components/ProjectCard";
+import { featuredWork, work } from "@/data/work";
 
 const services = [
   {
@@ -37,7 +39,7 @@ const services = [
 
 const stats = [
   { value: "7+", label: "Years shipping software" },
-  { value: "5", label: "Products in production" },
+  { value: String(work.length), label: "Products in our portfolio" },
   { value: "3", label: "Countries served" },
   { value: "2–4w", label: "Typical engagement" },
 ];
@@ -118,6 +120,31 @@ export default function Home() {
       <MarqueeBand
         items={["AI", "Ship", "Build", "Iterate", "Deploy", "Scale", "Advise"]}
       />
+
+      {/* ── Selected work ── */}
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-7xl px-6 py-24">
+          <div className="mb-14">
+            <SectionHeading
+              kicker="Selected work"
+              title="What we've built"
+              subtitle="A marketplace, a ticketing platform and a developer tool, from the products we're building and running."
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {featuredWork.map((p) => (
+              <ProjectTile key={p.slug} project={p} />
+            ))}
+          </div>
+
+          <div className="mt-10">
+            <Button href="/work" variant="ghost">
+              All work &rarr;
+            </Button>
+          </div>
+        </div>
+      </section>
 
       {/* ── Services preview ── */}
       <section className="mesh-ambient">

@@ -18,6 +18,7 @@ export default function Footer() {
 
         <nav className="flex items-center gap-8">
           {[
+            { href: "/work", label: "Work" },
             { href: "/services", label: "Services" },
             { href: "/about", label: "About" },
             { href: "/contact", label: "Contact" },
