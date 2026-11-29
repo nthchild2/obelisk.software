@@ -58,7 +58,7 @@ export default function Card({
         variantStyles[variant],
         shadowStyles[shadow],
         interactive &&
-          "transition-all duration-[220ms] hover:shadow-brick-lg hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-border-strong active:translate-x-[6px] active:translate-y-[6px] active:shadow-none",
+          "transition-all duration-[80ms] ease-linear hover:shadow-brick-lg hover:-translate-x-[1px] hover:-translate-y-[1px] hover:border-border-strong active:translate-x-[6px] active:translate-y-[6px] active:shadow-none",
         className,
       )}
       {...props}

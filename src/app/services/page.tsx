@@ -109,7 +109,7 @@ export default function ServicesPage() {
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-4">
                 <div className="text-fg-muted">{service.icon}</div>
-                <span className="font-mono text-xs tracking-widest text-signal">
+                <span className="font-mono text-xs tracking-widest text-fg-muted">
                   {service.number}
                 </span>
               </div>
@@ -126,7 +126,7 @@ export default function ServicesPage() {
 
             {/* Right — includes list */}
             <div className="flex flex-col gap-4">
-              <p className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+              <p className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
                 What&apos;s included
               </p>
               <ul className="flex flex-col gap-3">
@@ -146,7 +146,7 @@ export default function ServicesPage() {
       {/* CTA */}
       <section className="border-t border-border mesh-ambient">
         <div className="mx-auto max-w-7xl px-6 py-24 text-center flex flex-col items-center gap-6">
-          <span className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+          <span className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
             Start here
           </span>
           <h2 className="font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl max-w-lg">

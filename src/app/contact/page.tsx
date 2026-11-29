@@ -33,12 +33,12 @@ export default function ContactPage() {
         <aside className="lg:col-span-2 flex flex-col gap-10">
           {/* Direct email */}
           <div className="flex flex-col gap-3">
-            <p className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+            <p className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
               Email us directly
             </p>
             <a
               href="mailto:hello@obelisk.software"
-              className="text-sm text-fg hover:text-signal transition-colors duration-[220ms]"
+              className="text-sm text-fg hover:text-signal transition-colors duration-[80ms] ease-linear"
             >
               hello@obelisk.software
             </a>
@@ -48,7 +48,7 @@ export default function ContactPage() {
 
           {/* What to expect */}
           <div className="flex flex-col gap-5">
-            <p className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+            <p className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
               What to expect
             </p>
             <ul className="flex flex-col gap-4">
@@ -70,7 +70,7 @@ export default function ContactPage() {
 
           {/* Location note */}
           <div className="flex flex-col gap-3">
-            <p className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+            <p className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
               Where we are
             </p>
             <p className="text-sm text-fg-muted leading-relaxed">

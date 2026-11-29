@@ -54,7 +54,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Left column */}
           <GlassCard intensity="md" className="p-10 md:p-14 flex flex-col gap-5">
-            <span className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+            <span className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
               The story
             </span>
             <div className="flex flex-col gap-4 text-sm leading-relaxed text-fg-muted">
@@ -116,7 +116,7 @@ export default function AboutPage() {
                 key={exp.label}
                 className="flex flex-col gap-3 border-l-2 border-signal/30 pl-6"
               >
-                <span className="font-mono text-xs font-bold tracking-widest uppercase text-signal">
+                <span className="font-mono text-xs font-bold tracking-widest uppercase text-fg-muted">
                   {exp.label}
                 </span>
                 <p className="text-sm leading-relaxed text-fg-muted">
@@ -140,7 +140,7 @@ export default function AboutPage() {
                 key={v.title}
                 className="flex flex-col gap-3 border-l-2 border-signal/30 pl-6"
               >
-                <span className="font-mono text-xs text-signal">
+                <span className="font-mono text-xs text-fg-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-display text-lg font-bold text-fg">
@@ -158,7 +158,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="border-t border-border">
         <div className="mx-auto max-w-7xl px-6 py-24 flex flex-col items-start gap-6">
-          <span className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+          <span className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
             Work with us
           </span>
           <h2 className="font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl max-w-lg">

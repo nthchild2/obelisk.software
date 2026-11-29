@@ -4,33 +4,34 @@
   /* ── Backgrounds ── */
   --color-bg: #08080C;
   --color-surface: #0F0F15;
-  --color-surface-raised: #16161F;
+  --color-surface-raised: #161620;
   --color-surface-sunken: #050508;
 
-  /* ── Foreground / text ── */
+  /* ── Foreground / text ── (Brutal-Glass dark values) */
   --color-fg: #F6F2EA;
-  --color-fg-muted: #8A8A9A;
-  --color-fg-subtle: #4A4A5A;
+  --color-fg-muted: #9B9BB3;
+  --color-fg-subtle: #787891;
 
-  /* ── Signal (primary — obelisk blue) ── */
-  --color-signal: #2979FF;
-  --color-signal-hover: #4D91FF;
-  --color-signal-muted: #1A5ACC;
+  /* ── Signal (primary — Brutal-Glass electric lime: where you act, one per screen) ── */
+  --color-signal: #C6FF2E;
+  --color-signal-hover: #D7FF3A;
+  --color-signal-muted: #9FE600;
+  --color-on-signal: #08080C;
 
-  /* ── Rosa (accent — hot pink) ── */
+  /* ── Rosa (accent — rosa mexicano: where you feel) ── */
   --color-rosa: #FF2E88;
-  --color-rosa-hover: #FF5CA3;
+  --color-rosa-hover: #FF6AA9;
 
   /* ── Borders ── */
-  --color-border: #1A1A26;
-  --color-border-strong: #2A2A3A;
+  --color-border: #1F1F2B;
+  --color-border-strong: #2E2E3E;
 
   /* ── Brick shadows ── */
   --shadow-brick-sm: 3px 3px 0 #000000;
   --shadow-brick-md: 6px 6px 0 #000000;
   --shadow-brick-lg: 10px 10px 0 #000000;
-  --shadow-glow-signal: 0 0 24px rgba(41, 121, 255, 0.3);
-  --shadow-glow-rosa: 0 0 24px rgba(255, 46, 136, 0.3);
+  --shadow-glow-signal: 0 0 32px rgba(198, 255, 46, 0.35), 0 0 64px rgba(198, 255, 46, 0.15);
+  --shadow-glow-rosa: 0 0 32px rgba(255, 46, 136, 0.35), 0 0 64px rgba(255, 46, 136, 0.15);
 
   /* ── Fonts ── */
   --font-display: var(--font-bricolage), system-ui, sans-serif;
@@ -73,21 +74,21 @@ body {
 
 ::selection {
   background-color: var(--color-signal);
-  color: var(--color-fg);
+  color: var(--color-on-signal);
 }
 
-/* ── Mesh gradients ── */
+/* ── Mesh gradients (Brutal-Glass dark: lime, rosa, oxblood floor glow) ── */
 .mesh-hero {
   background-image:
-    radial-gradient(ellipse 80% 60% at 20% 40%, rgba(41, 121, 255, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(255, 46, 136, 0.04) 0%, transparent 50%),
-    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(41, 121, 255, 0.04) 0%, transparent 40%);
+    radial-gradient(1200px 600px at 15% 10%, rgba(198, 255, 46, 0.18), transparent 60%),
+    radial-gradient(900px 700px at 85% 20%, rgba(255, 46, 136, 0.22), transparent 55%),
+    radial-gradient(800px 800px at 50% 110%, rgba(122, 16, 32, 0.35), transparent 60%);
 }
 
 .mesh-ambient {
   background-image:
-    radial-gradient(ellipse 60% 50% at 70% 20%, rgba(41, 121, 255, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(255, 46, 136, 0.02) 0%, transparent 40%);
+    radial-gradient(900px 500px at 20% 0%, rgba(198, 255, 46, 0.08), transparent 55%),
+    radial-gradient(700px 600px at 90% 30%, rgba(255, 46, 136, 0.10), transparent 55%);
 }
 
 /* ── Glass surface ── */

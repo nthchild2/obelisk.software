@@ -18,7 +18,7 @@ export default function SectionHeading({
   return (
     <div className={`flex flex-col gap-4 ${alignment}`}>
       {kicker && (
-        <span className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+        <span className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
           {kicker}
         </span>
       )}

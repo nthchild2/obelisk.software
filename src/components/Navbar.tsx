@@ -20,7 +20,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="text-lg font-black tracking-[0.2em] text-fg hover:text-signal transition-colors duration-[220ms]"
+          className="text-lg font-black tracking-[0.2em] text-fg hover:text-signal transition-colors duration-[80ms] ease-linear"
           style={{ fontFamily: "var(--font-cinzel), serif" }}
           onClick={() => setOpen(false)}
         >
@@ -33,9 +33,9 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`font-mono text-xs tracking-widest uppercase transition-colors duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm ${
+              className={`font-mono text-xs tracking-widest uppercase transition-colors duration-[80ms] ease-linear focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm ${
                 pathname === href
-                  ? "text-signal"
+                  ? "text-fg underline decoration-rosa decoration-2 underline-offset-8"
                   : "text-fg-muted hover:text-fg"
               }`}
             >
@@ -51,17 +51,17 @@ export default function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
         >
           <span
-            className={`block h-[2px] w-5 bg-fg transition-all duration-[220ms] ${
+            className={`block h-[2px] w-5 bg-fg transition-all duration-[80ms] ease-linear ${
               open ? "rotate-45 translate-y-[5px]" : ""
             }`}
           />
           <span
-            className={`block h-[2px] w-5 bg-fg transition-all duration-[220ms] ${
+            className={`block h-[2px] w-5 bg-fg transition-all duration-[80ms] ease-linear ${
               open ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`block h-[2px] w-5 bg-fg transition-all duration-[220ms] ${
+            className={`block h-[2px] w-5 bg-fg transition-all duration-[80ms] ease-linear ${
               open ? "-rotate-45 -translate-y-[5px]" : ""
             }`}
           />
@@ -77,9 +77,9 @@ export default function Navbar() {
                 key={href}
                 href={href}
                 onClick={() => setOpen(false)}
-                className={`font-mono text-sm tracking-widest uppercase transition-colors duration-[220ms] ${
+                className={`font-mono text-sm tracking-widest uppercase transition-colors duration-[80ms] ease-linear ${
                   pathname === href
-                    ? "text-signal"
+                    ? "text-fg underline decoration-rosa decoration-2 underline-offset-8"
                     : "text-fg-muted hover:text-fg"
                 }`}
               >

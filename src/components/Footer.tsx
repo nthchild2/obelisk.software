@@ -25,7 +25,7 @@ export default function Footer() {
             <Link
               key={href}
               href={href}
-              className="font-mono text-xs tracking-widest uppercase text-fg-muted hover:text-signal transition-colors duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
+              className="font-mono text-xs tracking-widest uppercase text-fg-muted hover:text-signal transition-colors duration-[80ms] ease-linear focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
             >
               {label}
             </Link>
@@ -34,7 +34,7 @@ export default function Footer() {
 
         <a
           href="mailto:hello@obelisk.software"
-          className="font-mono text-xs text-fg-muted hover:text-signal transition-colors duration-[220ms] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
+          className="font-mono text-xs text-fg-muted hover:text-signal transition-colors duration-[80ms] ease-linear focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
         >
           hello@obelisk.software
         </a>

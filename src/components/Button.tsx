@@ -25,7 +25,7 @@ export default function Button({
   className = "",
 }: ButtonProps) {
   const base =
-    "inline-flex items-center justify-center rounded-lg font-semibold tracking-wide uppercase transition-all duration-[220ms] ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-x-[6px] active:translate-y-[6px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0";
+    "inline-flex items-center justify-center rounded-lg font-semibold tracking-wide uppercase transition-all duration-[80ms] ease-linear focus:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-x-[6px] active:translate-y-[6px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed disabled:active:translate-x-0 disabled:active:translate-y-0";
 
   const sizes: Record<ButtonSize, string> = {
     sm: "px-5 py-2 text-xs",
@@ -35,7 +35,7 @@ export default function Button({
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      "bg-signal text-fg font-bold border-[1.5px] border-signal/60 shadow-brick-md hover:bg-signal-hover hover:shadow-glow-signal",
+      "bg-signal text-on-signal font-bold border-[1.5px] border-black shadow-brick-md hover:bg-signal-hover hover:shadow-glow-signal",
     secondary:
       "bg-surface-raised text-fg border-[1.5px] border-border-strong shadow-brick-sm hover:border-signal hover:text-signal",
     ghost:

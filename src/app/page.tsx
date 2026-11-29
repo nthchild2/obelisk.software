@@ -74,7 +74,7 @@ export default function Home() {
           {/* Heading */}
           <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight text-fg sm:text-6xl lg:text-7xl xl:text-8xl max-w-4xl">
             We build software{" "}
-            <span className="text-signal">that works.</span>
+            <span className="text-rosa">that works.</span>
           </h1>
 
           {/* Subtitle */}
@@ -102,7 +102,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
             {stats.map((item) => (
               <div key={item.label} className="flex flex-col gap-2">
-                <span className="font-mono text-4xl font-bold tracking-tight text-signal sm:text-5xl">
+                <span className="font-mono text-4xl font-bold tracking-tight text-fg sm:text-5xl">
                   {item.value}
                 </span>
                 <span className="font-mono text-xs tracking-wide uppercase text-fg-muted">
@@ -145,7 +145,7 @@ export default function Home() {
                 {/* Content */}
                 <div className="p-8">
                   <div className="mb-5 flex items-center justify-between">
-                    <span className="text-fg-muted group-hover:text-signal transition-colors duration-[220ms]">
+                    <span className="text-fg-muted group-hover:text-signal transition-colors duration-[80ms] ease-linear">
                       {s.icon}
                     </span>
                     <Badge variant="signal">{s.badge}</Badge>
@@ -182,7 +182,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             {differentiators.map((d, i) => (
               <div key={d.title} className="flex flex-col gap-4">
-                <span className="font-mono text-xs text-signal">
+                <span className="font-mono text-xs text-fg-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="font-display text-xl font-bold text-fg">
@@ -201,7 +201,7 @@ export default function Home() {
       <section className="mesh-hero">
         <div className="mx-auto max-w-7xl px-6 py-24">
           <div className="border border-signal/20 bg-surface p-12 md:p-20 shadow-brick-lg rounded-lg">
-            <span className="font-mono text-xs tracking-[0.25em] uppercase text-signal">
+            <span className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
               Ready?
             </span>
             <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-fg sm:text-5xl max-w-lg">
