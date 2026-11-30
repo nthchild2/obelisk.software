@@ -54,6 +54,29 @@ function Visual({ project, tall }: { project: WorkProject; tall: boolean }) {
     );
   }
 
+  if (v.type === "screens") {
+    // Exports that already carry their own device frame and shadow.
+    return (
+      <div className={`relative flex items-start justify-center gap-2 overflow-hidden border-b border-border bg-surface-sunken mesh-ambient px-4 pt-6 md:border-b-0 ${height}`}>
+        {v.images.map((img, i) => (
+          <div
+            key={img.src}
+            className={`relative w-[32%] max-w-[12rem] shrink-0 ${i === 1 ? "translate-y-6" : ""}`}
+            style={{ aspectRatio: "908 / 1816" }}
+          >
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              sizes="(min-width: 768px) 12rem, 32vw"
+              className="object-cover object-top"
+            />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className={`flex flex-col items-center justify-center gap-3 border-b border-border bg-surface-sunken mesh-ambient md:border-b-0 ${height}`}>
       <span className="font-mono text-4xl font-bold tracking-tight text-fg sm:text-5xl">{v.label}</span>
@@ -63,9 +86,17 @@ function Visual({ project, tall }: { project: WorkProject; tall: boolean }) {
 }
 
 function ProjectLinks({ project }: { project: WorkProject }) {
-  if (project.links.length === 0) return null;
+  if (project.links.length === 0 && !project.caseStudy) return null;
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-2">
+      {project.caseStudy && (
+        <Link
+          href={`/work/${project.slug}`}
+          className="font-mono text-xs uppercase tracking-widest text-rosa underline decoration-rosa/40 underline-offset-4 transition-colors duration-[80ms] ease-linear hover:decoration-rosa"
+        >
+          Read the case study &rarr;
+        </Link>
+      )}
       {project.links.map((l) => (
         <Link
           key={l.href}

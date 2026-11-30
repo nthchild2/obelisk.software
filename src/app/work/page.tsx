@@ -7,7 +7,7 @@ import { work } from "@/data/work";
 export const metadata: Metadata = {
   title: "Work — Obelisk Software",
   description:
-    "Products we've built: a home-services marketplace, ticketing, an Apple Wallet pass previewer, an open-data rent map, a private health record and Mexican e-invoicing.",
+    "A home-services marketplace, a ticketing platform, an Apple Wallet pass previewer, an open-data rent map of Mexico City, a private health record and Mexican e-invoicing, with the numbers behind each.",
 };
 
 export default function WorkPage() {
@@ -18,7 +18,7 @@ export default function WorkPage() {
           <SectionHeading
             kicker="Work"
             title="What we've built"
-            subtitle="Products in the market, in development, and the internal tools we build to work faster. Every number on this page comes from the project itself."
+            subtitle="Our own products, in the market and in development, and the tools we build to work faster. Every number on this page comes from the project itself: its repository, its tickets or its published write-up."
           />
         </div>
       </section>
