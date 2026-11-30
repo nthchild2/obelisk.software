@@ -8,13 +8,15 @@ interface ContactFormData {
   message: string;
 }
 
+/** The form shows these in the visitor's language and adds the call link. */
+export type ContactError = "required" | "not_delivered";
+
 interface ActionResult {
   success: boolean;
-  error?: string;
+  error?: ContactError;
 }
 
-/** Shown when the message could not be delivered; the form adds the call link. */
-const NOT_DELIVERED = "We couldn't send your message.";
+const NOT_DELIVERED: ContactError = "not_delivered";
 
 export async function submitContactForm(
   data: ContactFormData
@@ -22,7 +24,7 @@ export async function submitContactForm(
   const { name, email, message } = data;
 
   if (!name?.trim() || !email?.trim() || !message?.trim()) {
-    return { success: false, error: "All fields are required." };
+    return { success: false, error: "required" };
   }
 
   const apiKey = process.env.RESEND_API_KEY;

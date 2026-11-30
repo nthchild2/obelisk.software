@@ -3,8 +3,9 @@
 import { useState } from "react";
 import Button from "./Button";
 import { Input, Textarea } from "./Input";
-import { submitContactForm } from "@/app/contact/actions";
+import { submitContactForm, type ContactError } from "@/lib/send-contact";
 import { CALL_URL } from "@/data/contact";
+import type { Dictionary } from "@/i18n/en";
 
 interface FormState {
   name: string;
@@ -12,7 +13,7 @@ interface FormState {
   message: string;
 }
 
-export default function ContactForm() {
+export default function ContactForm({ t }: { t: Dictionary["contact"]["form"] }) {
   const [form, setForm] = useState<FormState>({
     name: "",
     email: "",
@@ -21,7 +22,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle"
   );
-  const [errorMsg, setErrorMsg] = useState("");
+  const [error, setError] = useState<ContactError | null>(null);
 
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -32,7 +33,7 @@ export default function ContactForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("sending");
-    setErrorMsg("");
+    setError(null);
 
     const result = await submitContactForm(form);
 
@@ -40,7 +41,7 @@ export default function ContactForm() {
       setStatus("sent");
     } else {
       setStatus("error");
-      setErrorMsg(result.error || "Something went wrong.");
+      setError(result.error ?? "not_delivered");
     }
   }
 
@@ -51,10 +52,10 @@ export default function ContactForm() {
           &#10003;
         </div>
         <p className="text-lg font-display font-bold text-fg mb-2">
-          Message sent.
+          {t.sentTitle}
         </p>
         <p className="text-sm text-fg-muted">
-          We&apos;ll be in touch at {form.email}.
+          {t.sentBody} {form.email}.
         </p>
       </div>
     );
@@ -66,54 +67,54 @@ export default function ContactForm() {
         <Input
           id="name"
           name="name"
-          label="Name"
+          label={t.name}
           required
           autoComplete="name"
           value={form.name}
           onChange={handleChange}
-          placeholder="Your name"
+          placeholder={t.namePlaceholder}
         />
         <Input
           id="email"
           name="email"
           type="email"
-          label="Email"
+          label={t.email}
           required
           autoComplete="email"
           value={form.email}
           onChange={handleChange}
-          placeholder="you@company.com"
+          placeholder={t.emailPlaceholder}
         />
       </div>
 
       <Textarea
         id="message"
         name="message"
-        label="Message"
+        label={t.message}
         required
         rows={6}
         value={form.message}
         onChange={handleChange}
-        placeholder="Tell us about your project..."
+        placeholder={t.messagePlaceholder}
       />
 
       {status === "error" && (
         <p className="text-sm text-rosa" role="alert">
-          {errorMsg}{" "}
+          {error === "required" ? t.required : t.notDelivered}{" "}
           <a
             href={CALL_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="text-fg underline decoration-rosa underline-offset-4"
           >
-            Book a call instead &rarr;
+            {t.bookInstead} &rarr;
           </a>
         </p>
       )}
 
       <div>
         <Button type="submit" variant="primary" disabled={status === "sending"}>
-          {status === "sending" ? "Sending..." : "Send message"}
+          {status === "sending" ? t.sending : t.send}
         </Button>
       </div>
     </form>

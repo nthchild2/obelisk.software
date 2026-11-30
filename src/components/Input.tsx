@@ -26,7 +26,7 @@ const labelClass =
   "mb-2 block font-mono text-xs tracking-widest uppercase text-fg-muted";
 
 const baseInputClass =
-  "h-12 w-full border px-4 font-sans text-sm text-fg placeholder:text-fg-subtle transition-colors duration-[80ms] ease-linear focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal";
+  "h-12 w-full border px-4 font-sans text-sm text-fg placeholder:text-fg-muted transition-colors duration-[80ms] ease-linear focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal";
 
 const solidClass = "border-border bg-surface";
 const glassClass =
@@ -63,7 +63,7 @@ export function Input({
         <p
           className={cn(
             "mt-2 text-xs",
-            error ? "text-rosa" : "text-fg-subtle",
+            error ? "text-rosa" : "text-fg-muted",
           )}
         >
           {error ?? hint}
@@ -93,7 +93,7 @@ export function Textarea({
       <textarea
         id={id}
         className={cn(
-          "w-full border px-4 py-3 font-sans text-sm text-fg placeholder:text-fg-subtle transition-colors duration-[80ms] ease-linear focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal resize-none",
+          "w-full border px-4 py-3 font-sans text-sm text-fg placeholder:text-fg-muted transition-colors duration-[80ms] ease-linear focus:border-signal focus:outline-none focus:ring-1 focus:ring-signal resize-none",
           glass ? glassClass : solidClass,
           error && "border-rosa",
           className,
@@ -104,7 +104,7 @@ export function Textarea({
         <p
           className={cn(
             "mt-2 text-xs",
-            error ? "text-rosa" : "text-fg-subtle",
+            error ? "text-rosa" : "text-fg-muted",
           )}
         >
           {error ?? hint}

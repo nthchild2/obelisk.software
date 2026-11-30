@@ -3,6 +3,7 @@ import Link from "next/link";
 import Badge from "@/components/Badge";
 import Card from "@/components/Card";
 import type { WorkProject, WorkStatus } from "@/data/work";
+import { getDictionary, localePath, type Locale } from "@/i18n";
 
 const statusVariant: Record<WorkStatus, "signal" | "rosa" | "muted"> = {
   Live: "signal",
@@ -85,16 +86,17 @@ function Visual({ project, tall }: { project: WorkProject; tall: boolean }) {
   );
 }
 
-function ProjectLinks({ project }: { project: WorkProject }) {
+function ProjectLinks({ project, lang }: { project: WorkProject; lang: Locale }) {
+  const t = getDictionary(lang);
   if (project.links.length === 0 && !project.caseStudy) return null;
   return (
     <div className="flex flex-wrap gap-x-6 gap-y-2">
       {project.caseStudy && (
         <Link
-          href={`/work/${project.slug}`}
+          href={localePath(lang, `/work/${project.slug}`)}
           className="font-mono text-xs uppercase tracking-widest text-rosa underline decoration-rosa/40 underline-offset-4 transition-colors duration-[80ms] ease-linear hover:decoration-rosa"
         >
-          Read the case study &rarr;
+          {t.common.readCaseStudy} &rarr;
         </Link>
       )}
       {project.links.map((l) => (
@@ -113,19 +115,20 @@ function ProjectLinks({ project }: { project: WorkProject }) {
 }
 
 /** A compact card for the home page grid. */
-export function ProjectTile({ project }: { project: WorkProject }) {
+export function ProjectTile({ project, lang }: { project: WorkProject; lang: Locale }) {
+  const t = getDictionary(lang);
   return (
     <Card shadow="brick-sm" padding="none" className="flex flex-col overflow-hidden">
       <Visual project={project} tall={false} />
       <div className="flex flex-1 flex-col gap-4 p-7">
         <div className="flex items-center justify-between gap-3">
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{project.kind}</span>
-          <Badge variant={statusVariant[project.status]} className="shrink-0 whitespace-nowrap">{project.status}</Badge>
+          <Badge variant={statusVariant[project.status]} className="shrink-0 whitespace-nowrap">{t.status[project.status]}</Badge>
         </div>
         <h3 className="font-display text-2xl font-bold tracking-tight text-fg">{project.name}</h3>
         <p className="text-sm leading-relaxed text-fg-muted">{project.oneLiner}</p>
         <div className="mt-auto pt-2">
-          <ProjectLinks project={project} />
+          <ProjectLinks project={project} lang={lang} />
         </div>
       </div>
     </Card>
@@ -133,7 +136,8 @@ export function ProjectTile({ project }: { project: WorkProject }) {
 }
 
 /** The full entry on /work: visual on one side, the story on the other. */
-export function ProjectFeature({ project, flip }: { project: WorkProject; flip: boolean }) {
+export function ProjectFeature({ project, flip, lang }: { project: WorkProject; flip: boolean; lang: Locale }) {
+  const t = getDictionary(lang);
   return (
     <Card shadow="brick-md" padding="none" className="overflow-hidden" id={project.slug}>
       <div className="grid md:grid-cols-[1.1fr_1fr]">
@@ -143,7 +147,7 @@ export function ProjectFeature({ project, flip }: { project: WorkProject; flip: 
         <div className="flex flex-col gap-6 p-8 md:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-muted">{project.kind}</span>
-            <Badge variant={statusVariant[project.status]} className="shrink-0 whitespace-nowrap">{project.status}</Badge>
+            <Badge variant={statusVariant[project.status]} className="shrink-0 whitespace-nowrap">{t.status[project.status]}</Badge>
           </div>
           <div className="flex flex-col gap-3">
             <h2 className="font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">{project.name}</h2>
@@ -174,7 +178,7 @@ export function ProjectFeature({ project, flip }: { project: WorkProject; flip: 
             ))}
           </div>
 
-          <ProjectLinks project={project} />
+          <ProjectLinks project={project} lang={lang} />
         </div>
       </div>
     </Card>

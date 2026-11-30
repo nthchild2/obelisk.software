@@ -12,6 +12,15 @@ npm install
 npm run dev -- --port 3100
 ```
 
+## Two languages
+
+The site is in English and Spanish. English lives at the plain addresses (`/work`), Spanish under `/es` (`/es/work`).
+
+- `src/proxy.ts` picks the language: a first visit from a browser set to Spanish goes to `/es`; after that the `lang` cookie (set by the language switch in the menu) decides.
+- `src/i18n/en.ts` and `src/i18n/es.ts` hold the interface text. Add a key to `en.ts` and TypeScript will ask for it in `es.ts`.
+- Text in `src/data/` is written as `{ en: "...", es: "..." }`. Every piece of text needs both.
+- Pages live in `src/app/[lang]/`. Build links with `localePath(lang, "/work")` so they stay in the reader's language.
+
 ## Where things live
 
 - `src/data/work.ts`: the projects on `/work` and their case studies. **Every number there has a source** (the project's repo, its tickets or its published write-up). No prices, fees, people's names or vendors still being chosen.

@@ -5,33 +5,31 @@ import { notFound } from "next/navigation";
 import Badge from "@/components/Badge";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
-import { caseStudies, findWork } from "@/data/work";
+import { caseStudySlugs, findWork } from "@/data/work";
+import { getDictionary, getLang, localePath, pageMetadata } from "@/i18n";
+
+type Params = { params: Promise<{ lang: string; slug: string }> };
 
 export function generateStaticParams() {
-  return caseStudies.map((p) => ({ slug: p.slug }));
+  return caseStudySlugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: Params): Promise<Metadata> {
+  const lang = await getLang(params);
   const { slug } = await params;
-  const project = findWork(slug);
+  const project = findWork(lang, slug);
   if (!project?.caseStudy) return {};
-  return {
+  return pageMetadata(lang, `/work/${slug}`, {
     title: `${project.name} — Obelisk Software`,
     description: project.caseStudy.headline,
-  };
+  });
 }
 
-export default async function CaseStudyPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CaseStudyPage({ params }: Params) {
+  const lang = await getLang(params);
   const { slug } = await params;
-  const project = findWork(slug);
+  const t = getDictionary(lang);
+  const project = findWork(lang, slug);
   if (!project?.caseStudy) notFound();
   const cs = project.caseStudy;
   const phoneGallery = cs.gallery?.every((g) => g.height > g.width);
@@ -42,15 +40,15 @@ export default async function CaseStudyPage({
       <section className="mesh-hero border-b border-border">
         <div className="mx-auto max-w-7xl px-6 pb-16 pt-20">
           <Link
-            href="/work"
+            href={localePath(lang, "/work")}
             className="font-mono text-xs uppercase tracking-widest text-fg-muted transition-colors duration-[80ms] ease-linear hover:text-fg"
           >
-            &larr; All work
+            &larr; {t.common.allWork}
           </Link>
           <div className="mt-10 flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-fg-muted">{project.kind}</span>
             <Badge variant={project.status === "Live" ? "signal" : project.status === "Beta" ? "rosa" : "muted"}>
-              {project.status}
+              {t.status[project.status]}
             </Badge>
           </div>
           <h1 className="mt-5 font-display text-5xl font-bold tracking-tight text-fg sm:text-6xl lg:text-7xl">
@@ -75,7 +73,7 @@ export default async function CaseStudyPage({
       {/* ── Challenge ── */}
       <section>
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-[1fr_2fr]">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">The challenge</h2>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">{t.caseStudy.challenge}</h2>
           <div className="flex flex-col gap-5 text-lg leading-relaxed text-fg-muted">
             {cs.challenge.map((p) => (
               <p key={p}>{p}</p>
@@ -116,7 +114,7 @@ export default async function CaseStudyPage({
       {/* ── Approach ── */}
       <section>
         <div className="mx-auto max-w-7xl px-6 py-20">
-          <h2 className="mb-12 font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">How we worked</h2>
+          <h2 className="mb-12 font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">{t.caseStudy.approach}</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {cs.approach.map((a, i) => (
               <Card key={a.title} shadow="brick-sm" padding="lg" className="flex flex-col gap-3">
@@ -133,12 +131,12 @@ export default async function CaseStudyPage({
       {cs.timeline && (
         <section className="border-t border-border">
           <div className="mx-auto max-w-7xl px-6 py-20">
-            <h2 className="mb-12 font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">Timeline</h2>
+            <h2 className="mb-12 font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">{t.caseStudy.timeline}</h2>
             <ol className="flex flex-col">
-              {cs.timeline.map((t) => (
-                <li key={t.date} className="grid grid-cols-[7rem_1fr] gap-6 border-b border-border py-5 sm:grid-cols-[10rem_1fr]">
-                  <span className="font-mono text-sm tabular-nums text-fg">{t.date}</span>
-                  <span className="text-sm leading-relaxed text-fg-muted">{t.event}</span>
+              {cs.timeline.map((item) => (
+                <li key={item.date} className="grid grid-cols-[7rem_1fr] gap-6 border-b border-border py-5 sm:grid-cols-[10rem_1fr]">
+                  <span className="font-mono text-sm tabular-nums text-fg">{item.date}</span>
+                  <span className="text-sm leading-relaxed text-fg-muted">{item.event}</span>
                 </li>
               ))}
             </ol>
@@ -146,11 +144,11 @@ export default async function CaseStudyPage({
         </section>
       )}
 
-      {/* ── What we built + rough edges ── */}
+      {/* ── Built with + rough edges ── */}
       <section className="border-t border-border bg-surface">
         <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">Built with</h2>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">{t.caseStudy.builtWith}</h2>
             <div className="flex flex-wrap gap-2">
               {project.stack.map((s) => (
                 <Badge key={s} variant="muted">{s}</Badge>
@@ -173,7 +171,7 @@ export default async function CaseStudyPage({
             )}
           </div>
           <div className="flex flex-col gap-5">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">What&apos;s still rough</h2>
+            <h2 className="font-display text-2xl font-bold tracking-tight text-fg">{t.caseStudy.rough}</h2>
             <ul className="flex flex-col gap-3">
               {cs.rough.map((r) => (
                 <li key={r} className="flex gap-3 text-sm leading-relaxed text-fg-muted">
@@ -190,10 +188,10 @@ export default async function CaseStudyPage({
       <section className="mesh-hero border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-6 py-20">
           <h2 className="max-w-xl font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">
-            Want this for your team?
+            {t.caseStudy.cta}
           </h2>
-          <Button href="/contact" variant="primary" size="lg">
-            Let&apos;s talk
+          <Button href={localePath(lang, "/contact")} variant="primary" size="lg">
+            {t.common.letsTalk}
           </Button>
         </div>
       </section>

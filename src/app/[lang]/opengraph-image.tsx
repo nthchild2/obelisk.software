@@ -1,11 +1,19 @@
 import { ImageResponse } from "next/og";
+import { getDictionary, isLocale, locales } from "@/i18n";
 
 /** The preview shown when a link to the site is shared. Brutal-Glass dark values. */
-export const alt = "Obelisk Software — Your team talks. We ship the software.";
+export const alt = "Obelisk Software";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function OpengraphImage() {
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const t = getDictionary(isLocale(lang) ? lang : "en").og;
+
   return new ImageResponse(
     (
       <div
@@ -36,17 +44,17 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ display: "flex", width: 12, height: 12, borderRadius: 12, backgroundColor: "#C6FF2E", marginRight: 14 }} />
-            AI-NATIVE PRODUCT STUDIO · MEXICO CITY
+            {t.tag}
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 96, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>
-          <div style={{ display: "flex" }}>Your team talks.</div>
-          <div style={{ display: "flex", color: "#FF2E88" }}>We ship the software.</div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: lang === "es" ? 80 : 96, fontWeight: 700, lineHeight: 1.04, letterSpacing: -3 }}>
+          <div style={{ display: "flex" }}>{t.line1}</div>
+          <div style={{ display: "flex", color: "#FF2E88" }}>{t.line2}</div>
         </div>
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 26, color: "#9B9BB3" }}>
-          <div style={{ display: "flex" }}>Product sprints · AI team workflows · Data products · Verification</div>
+          <div style={{ display: "flex" }}>{t.services}</div>
           <div style={{ display: "flex", color: "#F6F2EA" }}>obelisk.software</div>
         </div>
       </div>
