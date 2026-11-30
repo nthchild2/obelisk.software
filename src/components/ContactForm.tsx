@@ -4,6 +4,7 @@ import { useState } from "react";
 import Button from "./Button";
 import { Input, Textarea } from "./Input";
 import { submitContactForm } from "@/app/contact/actions";
+import { CALL_URL } from "@/data/contact";
 
 interface FormState {
   name: string;
@@ -96,7 +97,19 @@ export default function ContactForm() {
         placeholder="Tell us about your project..."
       />
 
-      {status === "error" && <p className="text-sm text-rosa">{errorMsg}</p>}
+      {status === "error" && (
+        <p className="text-sm text-rosa" role="alert">
+          {errorMsg}{" "}
+          <a
+            href={CALL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-fg underline decoration-rosa underline-offset-4"
+          >
+            Book a call instead &rarr;
+          </a>
+        </p>
+      )}
 
       <div>
         <Button type="submit" variant="primary" disabled={status === "sending"}>

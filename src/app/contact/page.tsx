@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
+import { CALL_URL } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Contact — Obelisk Software",
@@ -31,16 +32,18 @@ export default function ContactPage() {
 
         {/* Contact info sidebar */}
         <aside className="lg:col-span-2 flex flex-col gap-10">
-          {/* Direct email */}
+          {/* Book a call */}
           <div className="flex flex-col gap-3">
             <p className="font-mono text-xs tracking-[0.25em] uppercase text-fg-muted">
-              Email us directly
+              Prefer to talk?
             </p>
             <a
-              href="mailto:hello@obelisk.software"
-              className="text-sm text-fg hover:text-signal transition-colors duration-[80ms] ease-linear"
+              href={CALL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-fg underline decoration-rosa underline-offset-4 hover:text-signal transition-colors duration-[80ms] ease-linear"
             >
-              hello@obelisk.software
+              Book a call &rarr;
             </a>
           </div>
 
@@ -55,11 +58,11 @@ export default function ContactPage() {
               {[
                 "We respond within one business day.",
                 "We'll ask a few focused questions about your project.",
-                "If we can help, we'll propose a scoped engagement with clear deliverables.",
+                "If we can help, we'll propose a scope, a timeline and what it costs to run.",
                 "If we can't, we'll tell you — and point you somewhere better.",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="mt-2 h-[2px] w-4 shrink-0 bg-signal/40" />
+                  <span className="mt-2 h-[2px] w-4 shrink-0 bg-rosa" />
                   <span className="text-sm text-fg-muted">{item}</span>
                 </li>
               ))}
@@ -74,8 +77,8 @@ export default function ContactPage() {
               Where we are
             </p>
             <p className="text-sm text-fg-muted leading-relaxed">
-              Based in LatAm with full overlap on US Eastern and Central
-              time zones. Available for calls during business hours.
+              Based in Mexico City, working in Spanish and English, with
+              full overlap with US time zones.
             </p>
           </div>
         </aside>

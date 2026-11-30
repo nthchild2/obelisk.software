@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# obelisk.software
 
-## Getting Started
+The website of Obelisk Software, an AI-native product studio in Mexico City. Next.js 16 (App Router), Tailwind 4, deployed on Vercel.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run dev -- --port 3100
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/work.ts`: the projects on `/work` and their case studies. **Every number there has a source** (the project's repo, its tickets or its published write-up). No prices, fees, people's names or vendors still being chosen.
+- `src/data/services.ts` and `src/data/method.ts`: the offers and the working habits, each tied to a project that proves it.
+- `src/data/contact.ts`: the call link and the site URL.
+- `src/app/globals.css`: the Brutal-Glass tokens (dark theme). The full system is in the private repo `nthchild2/design-systems`.
+- `public/work/`: project images. YaQuedó screens come from Figma and were chosen to leave out fees, prices and real addresses.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
+Pushing to `main` deploys to production. Commit as `nthchild2 <nthchild1@gmail.com>`: Vercel blocks deploys whose author it can't match to the account.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known gap: email
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`hello@obelisk.software` and `contact@obelisk.software` don't work yet: the domain's mail records point to a server that isn't receiving, and the domain isn't verified in Resend. Until that is fixed the contact form reports the failure and offers the call link, and the site shows the call link instead of an email address.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`/debug` (the component showcase) only exists in development.

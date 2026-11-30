@@ -27,6 +27,7 @@ const cinzel = Cinzel({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://obelisk.software"),
   title: "Obelisk Software",
   description:
     "An AI-native product studio in Mexico City. Your team talks, we ship the software: product sprints, AI-assisted team workflows, data products and verification.",
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
     siteName: "Obelisk Software",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

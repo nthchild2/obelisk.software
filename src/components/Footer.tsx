@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CALL_URL } from "@/data/contact";
 
 export default function Footer() {
   return (
@@ -34,10 +35,12 @@ export default function Footer() {
         </nav>
 
         <a
-          href="mailto:hello@obelisk.software"
+          href={CALL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="font-mono text-xs text-fg-muted hover:text-signal transition-colors duration-[80ms] ease-linear focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-bg rounded-sm"
         >
-          hello@obelisk.software
+          Book a call &rarr;
         </a>
       </div>
     </footer>
