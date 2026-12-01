@@ -61,7 +61,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except Next's own files, Vercel's (analytics posts to /_vercel/insights/view),
-  // API routes and files with an extension.
-  matcher: ["/((?!_next|_vercel|api|.*\\..*).*)"],
+  // Everything except Next's own files, API routes and files with an extension.
+  matcher: ["/((?!_next|api|.*\\..*).*)"],
 };
