@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Inter, Bricolage_Grotesque, JetBrains_Mono, Cinzel } from "next/font/google";
 import "../globals.css";
 import Navbar from "@/components/Navbar";
@@ -68,6 +69,8 @@ export default async function RootLayout({
         <Navbar lang={lang} labels={t.nav} />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer lang={lang} />
+        {/* Vercel Web Analytics: page views, no cookies. */}
+        <Analytics />
       </body>
     </html>
   );
