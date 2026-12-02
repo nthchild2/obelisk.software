@@ -406,6 +406,48 @@ const projects: RawProject[] = [
     featured: true,
   },
   {
+    slug: "react-native-bright-zone",
+    name: "react-native-bright-zone",
+    kind: {
+      en: "Open-source package · React Native",
+      es: "Paquete de código abierto · React Native",
+    },
+    status: "Live",
+    oneLiner: {
+      en: "An npm package that raises the screen brightness while a QR code, barcode or pass is showing, and puts it back afterwards.",
+      es: "Un paquete de npm que sube el brillo de la pantalla mientras se muestra un código QR, un código de barras o un pase, y lo regresa después.",
+    },
+    built: [
+      {
+        en: "A hook, a wrapper view and a QR code component for React Native and Expo. The brightness comes back when the screen loses focus, when the component goes away and while the app is in the background.",
+        es: "Un hook, una vista envolvente y un componente de código QR para React Native y Expo. El brillo regresa cuando la pantalla pierde el foco, cuando el componente se va y mientras la app está en segundo plano.",
+      },
+      {
+        en: "The rules for when to raise and when to restore are kept apart from the device, so they are tested directly. Two codes on screen share one request, and the screen is never made dimmer than the user had it.",
+        es: "Las reglas de cuándo subir y cuándo regresar el brillo están separadas del dispositivo, así que se prueban directamente. Dos códigos en pantalla comparten una sola petición, y la pantalla nunca queda más oscura de como la tenía el usuario.",
+      },
+      {
+        en: "The device layer is replaceable. Apps that do not use Expo plug in their own brightness library through two small interfaces.",
+        es: "La capa del dispositivo se puede sustituir. Las apps que no usan Expo conectan su propia librería de brillo con dos interfaces pequeñas.",
+      },
+    ],
+    numbers: [
+      { value: "46", label: { en: "Automated tests", es: "Pruebas automáticas" } },
+      { value: "4", label: { en: "Entry points, each with its own optional dependency", es: "Entradas, cada una con su dependencia opcional" } },
+      { value: "22 kB", label: { en: "Package size on npm", es: "Tamaño del paquete en npm" } },
+    ],
+    stack: ["React Native", "Expo", "TypeScript"],
+    visual: {
+      type: "type",
+      label: "<BrightQRCode />",
+      caption: { en: "Bright while it shows · Restored when it doesn't", es: "Brillante mientras se ve · Restaurado al salir" },
+    },
+    links: [
+      { label: { en: "On npm", es: "En npm" }, href: "https://www.npmjs.com/package/react-native-bright-zone" },
+      { label: { en: "Code", es: "Código" }, href: "https://github.com/nthchild2/react-native-bright-zone" },
+    ],
+  },
+  {
     slug: "mapa-colonias",
     name: { en: "Mexico City colonias map", es: "Mapa de colonias de la CDMX" },
     kind: {
